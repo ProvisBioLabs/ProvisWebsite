@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import PolicyViewerModal, { PolicyItem } from "./PolicyViewerModal";
 
 const fade = (delay = 0) => ({
     initial: false, // lag free for above the fold
@@ -18,6 +20,8 @@ const fadeWithInitial = (delay = 0) => ({
 });
 
 export default function SustainabilityContent() {
+    const [activePolicy, setActivePolicy] = useState<PolicyItem | null>(null);
+
     return (
         <div className="bg-white">
             {/* ── Hero Section ─────────────────────────── */}
@@ -250,45 +254,112 @@ export default function SustainabilityContent() {
             {/* ── ESG Policies ─────────────────────────── */}
             <section id="policies" className="py-24 bg-white border-t border-[#E2E8F0]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <motion.div {...fadeWithInitial()} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                        <div>
+                            <h2 className="text-3xl sm:text-4xl font-bold text-[#1E3A8A] mb-4">ESG Policies</h2>
+                            <p className="text-[#475569] text-lg max-w-2xl">
+                                Our ESG policies reflect our commitment to sustainable, ethical, and responsible business practices. Click on any policy below to view the policy document.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setActivePolicy({
+                                    title: "Provis Biolabs Policy Manual",
+                                    href: "/sustainability/policies/Provis%20Policy%20manual.pdf",
+                                })
+                            }
+                            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-white bg-[#1E3A8A] hover:bg-[#10B981] shadow-sm hover:shadow-md transition-all duration-300 self-start md:self-auto shrink-0 cursor-pointer"
+                        >
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            View Full Policy Manual
+                        </button>
+                    </motion.div>
+
+                    <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        {[
+                            { title: "Environmental, Social, and Governance (ESG) Policy", href: "/sustainability/policies/01_Environmental_Social_and_Governance_ESG_Policy.pdf" },
+                            { title: "Climate Change Policy", href: "/sustainability/policies/02_Climate_Change_Policy.pdf" },
+                            { title: "Biodiversity Policy", href: "/sustainability/policies/03_Biodiversity_Policy.pdf" },
+                            { title: "Energy Consumption Policy", href: "/sustainability/policies/04_Energy_Consumption_Policy.pdf" },
+                            { title: "Environmental Stewardship Policy", href: "/sustainability/policies/05_Environmental_Stewardship_Policy.pdf" },
+                            { title: "Employee Health and Safety Policy", href: "/sustainability/policies/06_Employee_Health_and_Safety_Policy.pdf" },
+                            { title: "Code of Business Conduct Policy", href: "/sustainability/policies/07_Code_of_Business_Conduct_Policy.pdf" },
+                            { title: "Anti-Corruption Due Diligence (Third Party) Policy", href: "/sustainability/policies/08_Anti_Corruption_Due_Diligence_Third_Party_Policy.pdf" },
+                            { title: "Information Security Policy", href: "/sustainability/policies/09_Information_Security_Policy.pdf" },
+                            { title: "Corporate Social Responsibility (CSR) Policy", href: "/sustainability/policies/10_Corporate_Social_Responsibility_Policy.pdf" },
+                            { title: "Sustainable Procurement Policy", href: "/sustainability/policies/11_Sustainable_Procurement_Policy.pdf" },
+                            { title: "Supply Chain Due Diligence Policy", href: "/sustainability/policies/12_Supply_Chain_Due_Diligence_Policy.pdf" },
+                            { title: "Anti-Human Trafficking Policy", href: "/sustainability/policies/13_Anti_Human_Trafficking_Policy.pdf" },
+                            { title: "Workers and Employee Welfare Policy", href: "/sustainability/policies/14_Workers_and_Employee_Welfare_Policy.pdf" },
+                            { title: "Working Conditions Policy", href: "/sustainability/policies/15_Working_Conditions_Policy.pdf" },
+                            { title: "Adequate Remuneration Policy", href: "/sustainability/policies/16_Adequate_Remuneration_Policy.pdf" },
+                            { title: "Diversity and Inclusion Policy", href: "/sustainability/policies/17_Diversity_and_Inclusion_Policy.pdf" },
+                            { title: "Whistle Blower Policy", href: "/sustainability/policies/18_Whistle_Blower_Policy.pdf" },
+                        ].map((policy, i) => (
+                            <motion.button
+                                key={policy.href}
+                                type="button"
+                                onClick={() => setActivePolicy(policy)}
+                                {...fadeWithInitial(0.05 * (i % 4))}
+                                className="group flex items-start gap-3 p-5 bg-[#FAFAFA] border border-[#E2E8F0] rounded-xl hover:border-[#10B981] hover:bg-[#D1FAE5]/30 transition-all text-left w-full cursor-pointer"
+                            >
+                                <svg className="w-5 h-5 text-[#94A3B8] group-hover:text-[#10B981] flex-shrink-0 mt-0.5 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                                <span className="text-sm font-semibold text-[#1E3A8A] group-hover:text-[#10B981] transition-colors">{policy.title}</span>
+                            </motion.button>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Certificates ─────────────────────────── */}
+            <section id="certificates" className="py-24 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div {...fadeWithInitial()} className="mb-12">
-                        <h2 className="text-3xl sm:text-4xl font-bold text-[#1E3A8A] mb-4">ESG Policies</h2>
-                        <p className="text-[#475569] text-lg">
-                            Our ESG policies reflect our commitment to sustainable, ethical, and responsible business practices. Click on the links below to download the policy PDFs.
+                        <h2 className="text-3xl sm:text-4xl font-bold text-[#1E3A8A] mb-4">Certificates</h2>
+                        <p className="text-[#475569] text-lg max-w-2xl">
+                            Our certifications validate our adherence to global quality, safety, environmental, and ethical management standards. Click on any certificate below to view the document.
                         </p>
                     </motion.div>
 
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         {[
-                            "Code of Business Conduct and Ethics Policy",
-                            "Environmental Stewardship Policy",
-                            "Whistle Blower Policy",
-                            "EHS Policy",
-                            "Board Diversity Policy",
-                            "Biodiversity Policy",
-                            "Sustainable Procurement Policy",
-                            "Supplier Code of Conduct",
-                            "Anti Human Trafficking & Modern Slavery Policy",
-                            "Climate Change Policy",
-                            "CSR Policy",
-                            "Energy Policy",
-                            "Water Policy",
-                            "Information Security Policy"
-                        ].map((policy, i) => (
-                            <motion.a 
-                                key={i} 
-                                href="#"
-                                {...fadeWithInitial(0.05 * (i % 4))} 
-                                className="group flex items-start gap-3 p-5 bg-[#FAFAFA] border border-[#E2E8F0] rounded-xl hover:border-[#10B981] hover:bg-[#D1FAE5]/30 transition-all"
+                            { title: "Good Manufacturing Practice (GMP)", href: "/sustainability/certificates/01_Good_Manufacturing_Practice_GMP.pdf" },
+                            { title: "Halal Certificate", href: "/sustainability/certificates/02_Halal_Certificate.pdf" },
+                            { title: "ISO 9001:2015 — Quality Management", href: "/sustainability/certificates/03_ISO_9001_2015_Quality_Management.pdf" },
+                            { title: "ISO 14001:2015 — Environmental Management", href: "/sustainability/certificates/04_ISO_14001_2015_Environmental_Management.pdf" },
+                            { title: "ISO 20400:2017 — Sustainable Procurement", href: "/sustainability/certificates/05_ISO_20400_2017_Sustainable_Procurement.pdf" },
+                            { title: "ISO/IEC 27001:2022 — Information Security", href: "/sustainability/certificates/06_ISO_IEC_27001_2022_Information_Security.pdf" },
+                            { title: "ISO 45001:2018 — Occupational Health & Safety", href: "/sustainability/certificates/07_ISO_45001_2018_Occupational_Health_and_Safety.pdf" },
+                            { title: "SA 8000:2026 — Social Accountability", href: "/sustainability/certificates/08_SA_8000_2026_Social_Accountability.pdf" },
+                            { title: "ISO 50001:2018 — Energy Management", href: "/sustainability/certificates/09_ISO_50001_2018_Energy_Management.pdf" },
+                            { title: "Kosher Certificate", href: "/sustainability/certificates/10_Kosher_Certificate.pdf" },
+                            { title: "ISO 13485:2016 — Medical Devices Quality Management", href: "/sustainability/certificates/11_ISO_13485_2016_Medical_Devices_Quality_Management.pdf" },
+                            { title: "ISO 28001:2007 — Supply Chain Security Management", href: "/sustainability/certificates/12_ISO_28001_2007_Supply_Chain_Security_Management.pdf" },
+                            { title: "ISO 37001:2025 — Anti-Bribery Management", href: "/sustainability/certificates/13_ISO_37001_2025_Anti_Bribery_Management.pdf" },
+                        ].map((cert, i) => (
+                            <motion.button
+                                key={cert.href}
+                                type="button"
+                                onClick={() => setActivePolicy(cert)}
+                                {...fadeWithInitial(0.05 * (i % 4))}
+                                className="group flex items-start gap-3 p-5 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#10B981] hover:bg-[#D1FAE5]/30 transition-all text-left w-full cursor-pointer"
                             >
                                 <svg className="w-5 h-5 text-[#94A3B8] group-hover:text-[#10B981] flex-shrink-0 mt-0.5 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                                 </svg>
-                                <span className="text-sm font-semibold text-[#1E3A8A] group-hover:text-[#10B981] transition-colors">{policy}</span>
-                            </motion.a>
+                                <span className="text-sm font-semibold text-[#1E3A8A] group-hover:text-[#10B981] transition-colors">{cert.title}</span>
+                            </motion.button>
                         ))}
                     </div>
                 </div>
             </section>
+
+            <PolicyViewerModal policy={activePolicy} onClose={() => setActivePolicy(null)} />
         </div>
     );
 }
