@@ -328,17 +328,12 @@ export default function SustainabilityContent() {
 
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         {[
-                            { title: "Good Manufacturing Practice (GMP)", href: "/sustainability/certificates/01_Good_Manufacturing_Practice_GMP.pdf" },
-                            { title: "Halal Certificate", href: "/sustainability/certificates/02_Halal_Certificate.pdf" },
-                            { title: "ISO 9001:2015 — Quality Management", href: "/sustainability/certificates/03_ISO_9001_2015_Quality_Management.pdf" },
                             { title: "ISO 14001:2015 — Environmental Management", href: "/sustainability/certificates/04_ISO_14001_2015_Environmental_Management.pdf" },
                             { title: "ISO 20400:2017 — Sustainable Procurement", href: "/sustainability/certificates/05_ISO_20400_2017_Sustainable_Procurement.pdf" },
                             { title: "ISO/IEC 27001:2022 — Information Security", href: "/sustainability/certificates/06_ISO_IEC_27001_2022_Information_Security.pdf" },
                             { title: "ISO 45001:2018 — Occupational Health & Safety", href: "/sustainability/certificates/07_ISO_45001_2018_Occupational_Health_and_Safety.pdf" },
                             { title: "SA 8000:2026 — Social Accountability", href: "/sustainability/certificates/08_SA_8000_2026_Social_Accountability.pdf" },
                             { title: "ISO 50001:2018 — Energy Management", href: "/sustainability/certificates/09_ISO_50001_2018_Energy_Management.pdf" },
-                            { title: "Kosher Certificate", href: "/sustainability/certificates/10_Kosher_Certificate.pdf" },
-                            { title: "ISO 13485:2016 — Medical Devices Quality Management", href: "/sustainability/certificates/11_ISO_13485_2016_Medical_Devices_Quality_Management.pdf" },
                             { title: "ISO 28001:2007 — Supply Chain Security Management", href: "/sustainability/certificates/12_ISO_28001_2007_Supply_Chain_Security_Management.pdf" },
                             { title: "ISO 37001:2025 — Anti-Bribery Management", href: "/sustainability/certificates/13_ISO_37001_2025_Anti_Bribery_Management.pdf" },
                         ].map((cert, i) => (
