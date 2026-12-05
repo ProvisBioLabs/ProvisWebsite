@@ -265,8 +265,8 @@ export default function SustainabilityContent() {
                             type="button"
                             onClick={() =>
                                 setActivePolicy({
-                                    title: "Provis Biolabs Policy Manual",
-                                    href: "/sustainability/policies/Provis%20Policy%20manual.pdf",
+                                    title: "Provis Sustainable Policies 2026",
+                                    href: "/sustainability/policies/Provis_Sustainable_Policies_2026.pdf",
                                 })
                             }
                             className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-white bg-[#1E3A8A] hover:bg-[#10B981] shadow-sm hover:shadow-md transition-all duration-300 self-start md:self-auto shrink-0 cursor-pointer"
@@ -280,24 +280,24 @@ export default function SustainabilityContent() {
 
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         {[
-                            { title: "Environmental, Social, and Governance (ESG) Policy", href: "/sustainability/policies/01_Environmental_Social_and_Governance_ESG_Policy.pdf" },
-                            { title: "Climate Change Policy", href: "/sustainability/policies/02_Climate_Change_Policy.pdf" },
-                            { title: "Biodiversity Policy", href: "/sustainability/policies/03_Biodiversity_Policy.pdf" },
-                            { title: "Energy Consumption Policy", href: "/sustainability/policies/04_Energy_Consumption_Policy.pdf" },
-                            { title: "Environmental Stewardship Policy", href: "/sustainability/policies/05_Environmental_Stewardship_Policy.pdf" },
-                            { title: "Employee Health and Safety Policy", href: "/sustainability/policies/06_Employee_Health_and_Safety_Policy.pdf" },
-                            { title: "Code of Business Conduct Policy", href: "/sustainability/policies/07_Code_of_Business_Conduct_Policy.pdf" },
-                            { title: "Anti-Corruption Due Diligence (Third Party) Policy", href: "/sustainability/policies/08_Anti_Corruption_Due_Diligence_Third_Party_Policy.pdf" },
-                            { title: "Information Security Policy", href: "/sustainability/policies/09_Information_Security_Policy.pdf" },
-                            { title: "Corporate Social Responsibility (CSR) Policy", href: "/sustainability/policies/10_Corporate_Social_Responsibility_Policy.pdf" },
-                            { title: "Sustainable Procurement Policy", href: "/sustainability/policies/11_Sustainable_Procurement_Policy.pdf" },
-                            { title: "Supply Chain Due Diligence Policy", href: "/sustainability/policies/12_Supply_Chain_Due_Diligence_Policy.pdf" },
-                            { title: "Anti-Human Trafficking Policy", href: "/sustainability/policies/13_Anti_Human_Trafficking_Policy.pdf" },
-                            { title: "Workers and Employee Welfare Policy", href: "/sustainability/policies/14_Workers_and_Employee_Welfare_Policy.pdf" },
-                            { title: "Working Conditions Policy", href: "/sustainability/policies/15_Working_Conditions_Policy.pdf" },
-                            { title: "Adequate Remuneration Policy", href: "/sustainability/policies/16_Adequate_Remuneration_Policy.pdf" },
-                            { title: "Diversity and Inclusion Policy", href: "/sustainability/policies/17_Diversity_and_Inclusion_Policy.pdf" },
-                            { title: "Whistle Blower Policy", href: "/sustainability/policies/18_Whistle_Blower_Policy.pdf" },
+                            { title: "Environmental, Social, and Governance (ESG) Policy", effectiveDate: "15-May-25", href: "/sustainability/policies/Environmental_Social_and_Governance_ESG_Policy.pdf" },
+                            { title: "Climate Change Policy", effectiveDate: "1-Apr-25", href: "/sustainability/policies/Climate_Change_Policy.pdf" },
+                            { title: "Biodiversity Policy", effectiveDate: "12-Apr-25", href: "/sustainability/policies/Biodiversity_Policy.pdf" },
+                            { title: "Energy Consumption Policy", effectiveDate: "23-Apr-25", href: "/sustainability/policies/Energy_Consumption_Policy.pdf" },
+                            { title: "Environmental Stewardship Policy", effectiveDate: "5-May-25", href: "/sustainability/policies/Environmental_Stewardship_Policy.pdf" },
+                            { title: "Employee Health and Safety Policy", effectiveDate: "1-Aug-25", href: "/sustainability/policies/Employee_Health_and_Safety_Policy.pdf" },
+                            { title: "Code of Business Conduct Policy", effectiveDate: "26-Sep-25", href: "/sustainability/policies/Code_of_Business_Conduct_Policy.pdf" },
+                            { title: "Anti-Corruption Due Diligence (Third Party) Policy", effectiveDate: "18-Oct-25", href: "/sustainability/policies/Anti_Corruption_Due_Diligence_Third_Party_Policy.pdf" },
+                            { title: "Information Security Policy", effectiveDate: "3-Sep-25", href: "/sustainability/policies/Information_Security_Policy.pdf" },
+                            { title: "Corporate Social Responsibility (CSR) Policy", effectiveDate: "29-Oct-25", href: "/sustainability/policies/Corporate_Social_Responsibility_CSR_Policy.pdf" },
+                            { title: "Sustainable Procurement Policy", effectiveDate: "17-Feb-26", href: "/sustainability/policies/Sustainable_Procurement_Policy.pdf" },
+                            { title: "Supply Chain Due Diligence Policy", effectiveDate: "28-Feb-26", href: "/sustainability/policies/Supply_Chain_Due_Diligence_Policy.pdf" },
+                            { title: "Anti-Human Trafficking Policy", effectiveDate: "1-Dec-25", href: "/sustainability/policies/Anti_Human_Trafficking_Policy.pdf" },
+                            { title: "Workers and Employee Welfare Policy", effectiveDate: "26-Jan-26", href: "/sustainability/policies/Workers_and_Employee_Welfare_Policy.pdf" },
+                            { title: "Working Conditions Policy", effectiveDate: "6-Feb-26", href: "/sustainability/policies/Working_Conditions_Policy.pdf" },
+                            { title: "Adequate Remuneration Policy", effectiveDate: "20-Nov-25", href: "/sustainability/policies/Adequate_Remuneration_Policy.pdf" },
+                            { title: "Diversity and Inclusion Policy", effectiveDate: "23-Dec-25", href: "/sustainability/policies/Diversity_and_Inclusion_Policy.pdf" },
+                            { title: "Whistle Blower Policy", effectiveDate: "15-Jan-26", href: "/sustainability/policies/Whistle_Blower_Policy.pdf" },
                         ].map((policy, i) => (
                             <motion.button
                                 key={policy.href}
@@ -309,7 +309,10 @@ export default function SustainabilityContent() {
                                 <svg className="w-5 h-5 text-[#94A3B8] group-hover:text-[#10B981] flex-shrink-0 mt-0.5 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                                 </svg>
-                                <span className="text-sm font-semibold text-[#1E3A8A] group-hover:text-[#10B981] transition-colors">{policy.title}</span>
+                                <div className="flex flex-col gap-1.5">
+                                    <span className="text-sm font-semibold text-[#1E3A8A] group-hover:text-[#10B981] transition-colors">{policy.title}</span>
+                                    <span className="text-xs font-medium text-[#64748B]">Effective Date: {policy.effectiveDate}</span>
+                                </div>
                             </motion.button>
                         ))}
                     </div>
