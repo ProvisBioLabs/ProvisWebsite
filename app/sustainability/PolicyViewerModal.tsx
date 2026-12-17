@@ -15,6 +15,7 @@ interface PolicyViewerModalProps {
 }
 
 export default function PolicyViewerModal({ policy, onClose }: PolicyViewerModalProps) {
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const [numPages, setNumPages] = useState<number>(0);
     const [scale, setScale] = useState<number>(1.15);
@@ -52,11 +53,12 @@ export default function PolicyViewerModal({ policy, onClose }: PolicyViewerModal
         };
     }, [policy, onClose]);
 
-    // Render PDF pages to canvas elements (no native PDF toolbar or download button)
+    // Render PDF pages lazily via IntersectionObserver so large reports open fast
     useEffect(() => {
         if (!policy) return;
         let cancelled = false;
         let loadingTask: { destroy: () => void } | null = null;
+        let observer: IntersectionObserver | null = null;
 
         async function renderPdf() {
             if (!policy || !containerRef.current) return;
@@ -76,48 +78,112 @@ export default function PolicyViewerModal({ policy, onClose }: PolicyViewerModal
                 setNumPages(pdf.numPages);
                 const outputScale = Math.min(window.devicePixelRatio || 1, 2);
 
+                const firstPage = await pdf.getPage(1);
+                if (cancelled) return;
+                const defaultViewport = firstPage.getViewport({ scale });
+
+                const renderedPages = new Set<number>();
+                let renderChain = Promise.resolve();
+
+                const renderPageIntoWrapper = (pageNum: number, canvasSlot: HTMLDivElement) => {
+                    if (cancelled || renderedPages.has(pageNum)) return;
+                    renderedPages.add(pageNum);
+
+                    renderChain = renderChain.then(async () => {
+                        if (cancelled) return;
+                        try {
+                            const page = pageNum === 1 ? firstPage : await pdf.getPage(pageNum);
+                            if (cancelled) return;
+
+                            const viewport = page.getViewport({ scale });
+                            const canvas = document.createElement("canvas");
+                            const context = canvas.getContext("2d");
+                            if (!context) return;
+
+                            canvas.width = Math.floor(viewport.width * outputScale);
+                            canvas.height = Math.floor(viewport.height * outputScale);
+                            canvas.style.width = `${Math.floor(viewport.width)}px`;
+                            canvas.style.height = `${Math.floor(viewport.height)}px`;
+                            canvas.className = "block max-w-full h-auto";
+
+                            const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : undefined;
+                            await page.render({
+                                canvasContext: context,
+                                viewport,
+                                transform,
+                                canvas,
+                            }).promise;
+
+                            if (cancelled) return;
+                            canvasSlot.style.minHeight = "";
+                            canvasSlot.innerHTML = "";
+                            canvasSlot.appendChild(canvas);
+                        } catch (err) {
+                            if (!cancelled) {
+                                console.error(`Failed to render page ${pageNum}:`, err);
+                            }
+                        }
+                    });
+                };
+
+                const pageSlots: { pageNum: number; wrapper: HTMLDivElement; slot: HTMLDivElement }[] = [];
+
                 for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-                    if (cancelled) return;
-                    const page = await pdf.getPage(pageNum);
-                    if (cancelled) return;
-
-                    const viewport = page.getViewport({ scale });
                     const pageWrapper = document.createElement("div");
-                    pageWrapper.className = "relative bg-white shadow-lg rounded-lg overflow-hidden border border-[#E2E8F0] mb-6 last:mb-0";
+                    pageWrapper.className = "relative bg-white shadow-lg rounded-lg overflow-hidden border border-[#E2E8F0] mb-6 last:mb-0 max-w-full";
+                    pageWrapper.style.width = `${Math.floor(defaultViewport.width)}px`;
+                    pageWrapper.dataset.pageNum = String(pageNum);
 
-                    const canvas = document.createElement("canvas");
-                    const context = canvas.getContext("2d");
-                    if (!context) continue;
-
-                    canvas.width = Math.floor(viewport.width * outputScale);
-                    canvas.height = Math.floor(viewport.height * outputScale);
-                    canvas.style.width = `${Math.floor(viewport.width)}px`;
-                    canvas.style.height = `${Math.floor(viewport.height)}px`;
-                    canvas.className = "block max-w-full h-auto";
-
-                    const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : undefined;
-                    await page.render({
-                        canvasContext: context,
-                        viewport,
-                        transform,
-                        canvas,
-                    }).promise;
+                    const canvasSlot = document.createElement("div");
+                    canvasSlot.className = "flex items-center justify-center bg-white text-xs text-[#94A3B8]";
+                    canvasSlot.style.minHeight = `${Math.floor(defaultViewport.height)}px`;
+                    canvasSlot.textContent = `Loading page ${pageNum}...`;
 
                     const pageBadge = document.createElement("div");
                     pageBadge.className = "text-xs font-medium text-[#64748B] bg-[#F8FAFC] border-t border-[#E2E8F0] px-4 py-1.5 text-right";
                     pageBadge.textContent = `Page ${pageNum} of ${pdf.numPages}`;
 
-                    pageWrapper.appendChild(canvas);
+                    pageWrapper.appendChild(canvasSlot);
                     pageWrapper.appendChild(pageBadge);
                     containerRef.current?.appendChild(pageWrapper);
+                    pageSlots.push({ pageNum, wrapper: pageWrapper, slot: canvasSlot });
+                }
+
+                // Render page 1 immediately and hide spinner once ready
+                renderPageIntoWrapper(1, pageSlots[0].slot);
+                await renderChain;
+                if (!cancelled) {
+                    setLoading(false);
+                }
+
+                if (pdf.numPages > 1) {
+                    observer = new IntersectionObserver(
+                        (entries) => {
+                            for (const entry of entries) {
+                                if (!entry.isIntersecting) continue;
+                                const target = entry.target as HTMLDivElement;
+                                const pageNum = Number(target.dataset.pageNum);
+                                const match = pageSlots[pageNum - 1];
+                                if (match) {
+                                    renderPageIntoWrapper(pageNum, match.slot);
+                                    observer?.unobserve(target);
+                                }
+                            }
+                        },
+                        {
+                            root: scrollContainerRef.current,
+                            rootMargin: "900px 0px",
+                        }
+                    );
+
+                    for (let i = 1; i < pageSlots.length; i++) {
+                        observer.observe(pageSlots[i].wrapper);
+                    }
                 }
             } catch (err) {
                 if (!cancelled) {
                     console.error("Failed to render policy PDF:", err);
-                    setError("Unable to load this policy document. Please try again.");
-                }
-            } finally {
-                if (!cancelled) {
+                    setError("Unable to load this document. Please try again.");
                     setLoading(false);
                 }
             }
@@ -127,6 +193,7 @@ export default function PolicyViewerModal({ policy, onClose }: PolicyViewerModal
 
         return () => {
             cancelled = true;
+            observer?.disconnect();
             if (loadingTask) {
                 try {
                     loadingTask.destroy();
@@ -200,7 +267,7 @@ export default function PolicyViewerModal({ policy, onClose }: PolicyViewerModal
                 </div>
 
                 {/* Canvas Scroll Area */}
-                <div className="flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center">
+                <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center">
                     {loading && (
                         <div className="flex flex-col items-center justify-center py-20 text-[#475569] gap-3">
                             <Loader2 className="w-8 h-8 animate-spin text-[#10B981]" />
