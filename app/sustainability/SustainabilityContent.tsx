@@ -416,6 +416,24 @@ export default function SustainabilityContent() {
                             </motion.button>
                         ))}
                     </div>
+
+                    <motion.div
+                        {...fadeWithInitial()}
+                        className="mt-8 flex items-center gap-3 px-6 py-4 bg-[#FAFAFA] border border-[#E2E8F0] rounded-xl w-fit"
+                    >
+                        <svg className="w-5 h-5 text-[#10B981] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <p className="text-sm sm:text-base font-semibold text-[#1E3A8A]">
+                            Report Grievance:{" "}
+                            <a
+                                href="mailto:bd@provisbiolabs.com"
+                                className="text-[#10B981] hover:underline font-bold"
+                            >
+                                bd@provisbiolabs.com
+                            </a>
+                        </p>
+                    </motion.div>
                 </div>
             </section>
 
